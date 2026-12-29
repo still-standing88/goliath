@@ -1,32 +1,13 @@
 """Own, launch, supervise and gracefully shut down the aria2c subprocess.
 
-## Why not Popen.terminate()/.kill()
+## Background launch and graceful shutdown
 
-Per aria2's own documentation and https://docs.python.org/3/library/subprocess.html,
-``Popen.terminate()``/``Popen.kill()`` do not let aria2c shut down cleanly
-(no chance to flush ``--save-session``, close its RPC socket, etc). The
-correct way to stop it is to send it the *same signal a Ctrl+C/Ctrl+Break
-would send*, which requires the child to have been started in its own
-process group so that signal doesn't also hit us:
-
-    import os, signal, subprocess, sys
-    from subprocess import Popen
-
-    popen_kwargs = (
-        {"start_new_session": True} if sys.platform != "win32"
-        else {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
-    )
-    with Popen(("aria2c", "--enable-rpc"), **popen_kwargs) as p:
-        try:
-            ...
-        finally:
-            if sys.platform == "win32":
-                os.kill(p.pid, signal.CTRL_BREAK_EVENT)
-            else:
-                os.killpg(os.getpgid(p.pid), signal.SIGINT)
-
-That is exactly what :meth:`Aria2ProcessManager.stop` below does. See also
-the README's "aria2 subprocess lifecycle" section.
+Windows launches aria2c with CREATE_NO_WINDOW. A consoleless process cannot
+receive CTRL_BREAK_EVENT, so stop() uses aria2.shutdown over authenticated
+local RPC to flush the session and close cleanly. On macOS/Linux the child
+gets a separate session and process group; stop() sends SIGINT to that group.
+Standard input is disconnected on every platform. terminate()/kill() skip
+aria2's cleanup and are reserved for a daemon that exceeds the stop timeout.
 
 ## Crash / stale-instance handling
 
@@ -61,21 +42,12 @@ from typing import Callable, List, Optional
 from core.aria2.binary import find_aria2c
 from core.aria2.exceptions import Aria2BinaryNotFoundError, Aria2ProcessError
 from core.util.functions import get_user_data_dir
+from core.util.processes import background_process_kwargs
 
 LOCK_FILE_NAME = "aria2.lock"
 DEFAULT_RPC_PORT = 6800
 MAX_RESTART_ATTEMPTS = 5
 RESTART_BACKOFF_SECONDS = 2.0
-
-
-def _popen_kwargs() -> dict:
-    """Windows/Unix-appropriate kwargs so the child gets its own process
-    group, as required for the graceful-shutdown signal to work (see
-    module docstring) without also killing this (parent) process.
-    """
-    if sys.platform == "win32":
-        return {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
-    return {"start_new_session": True}
 
 
 def _pid_alive(pid: int) -> bool:
@@ -86,7 +58,7 @@ def _pid_alive(pid: int) -> bool:
             out = subprocess.run(
                 ["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
                 capture_output=True, text=True, timeout=5,
-                creationflags=subprocess.CREATE_NO_WINDOW,
+                **background_process_kwargs(),
             )
             return str(pid) in out.stdout
         except Exception:
@@ -112,7 +84,7 @@ def _looks_like_aria2c(pid: int) -> bool:
             out = subprocess.run(
                 ["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
                 capture_output=True, text=True, timeout=5,
-                creationflags=subprocess.CREATE_NO_WINDOW,
+                **background_process_kwargs(),
             )
             return "aria2c" in out.stdout.lower()
         except Exception:
@@ -131,7 +103,7 @@ def _force_kill_pid(pid: int) -> None:
     if sys.platform == "win32":
         subprocess.run(
             ["taskkill", "/PID", str(pid), "/F", "/T"],
-            capture_output=True, timeout=5, creationflags=subprocess.CREATE_NO_WINDOW,
+            capture_output=True, timeout=5, **background_process_kwargs(),
         )
     else:
         try:
@@ -140,16 +112,16 @@ def _force_kill_pid(pid: int) -> None:
             pass
 
 
-def _rpc_shutdown(port, secret, pid: int, timeout: float = 6.0) -> bool:
-    """Ask an orphaned aria2c to shut down over RPC so it flushes its session.
+def _request_rpc_shutdown(port, secret) -> bool:
+    """Request graceful exit without requiring a Windows console.
 
-    Uses urllib rather than core.aria2.client to keep this module free of a
-    circular import. Returns True only if the process actually exited.
+    Uses urllib rather than core.aria2.client to avoid a circular import.
+    The caller is responsible for waiting for the process to exit.
     """
     if not port:
         return False
     payload = json.dumps({
-        "jsonrpc": "2.0", "id": "goliath-reconcile", "method": "aria2.shutdown",
+        "jsonrpc": "2.0", "id": "goliath-shutdown", "method": "aria2.shutdown",
         "params": [f"token:{secret or ''}"],
     }).encode("utf-8")
     request = urllib.request.Request(
@@ -161,6 +133,13 @@ def _rpc_shutdown(port, secret, pid: int, timeout: float = 6.0) -> bool:
             if "error" in json.loads(response.read()):
                 return False
     except (urllib.error.URLError, OSError, ValueError, json.JSONDecodeError):
+        return False
+    return True
+
+
+def _rpc_shutdown(port, secret, pid: int, timeout: float = 6.0) -> bool:
+    """Ask an orphaned aria2c to flush its session and wait for its exit."""
+    if not _request_rpc_shutdown(port, secret):
         return False
 
     deadline = time.monotonic() + timeout
@@ -285,7 +264,7 @@ class Aria2ProcessManager:
                 args,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
-                **_popen_kwargs(),
+                **background_process_kwargs(),
             )
         except OSError as exc:
             self._notify("failed", str(exc))
@@ -299,8 +278,7 @@ class Aria2ProcessManager:
         self._watchdog.start()
 
     def stop(self, timeout: float = 8.0) -> None:
-        """Gracefully stop aria2c the way the manual mandates (see module
-        docstring) -- never Popen.terminate()/.kill() directly."""
+        """Flush and stop aria2c using RPC on Windows or SIGINT on Unix."""
         self._stopping.set()
         proc = self._proc
         if proc is None or proc.poll() is not None:
@@ -310,7 +288,7 @@ class Aria2ProcessManager:
 
         try:
             if sys.platform == "win32":
-                os.kill(proc.pid, signal.CTRL_BREAK_EVENT)
+                _request_rpc_shutdown(self.rpc_port, self.rpc_secret)
             else:
                 os.killpg(os.getpgid(proc.pid), signal.SIGINT)
         except (ProcessLookupError, OSError):

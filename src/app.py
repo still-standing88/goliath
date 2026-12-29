@@ -13,6 +13,7 @@ from app_info import APP_NAME, APP_VERSION
 from core.util.functions import is_frozen
 from core.config.settings import Settings
 from core.config.key_config import KeyConfig
+from core.util.processes import background_process_kwargs
 
 
 class GoliathApp(wx.App):
@@ -63,7 +64,8 @@ class GoliathApp(wx.App):
             if binary is None:
                 raise RuntimeError("The bundled aria2 daemon is missing.")
             version = subprocess.run([str(binary), "--version"], capture_output=True,
-                                     text=True, check=True, timeout=20).stdout
+                                     text=True, check=True, timeout=20,
+                                     **background_process_kwargs()).stdout
             report["aria2"] = version.splitlines()[0]
             if not (get_lang_dir() / "fr/LC_MESSAGES/GoliathDomain.mo").is_file():
                 raise RuntimeError("The packaged translation catalog is missing.")

@@ -9,6 +9,10 @@ on:
         description: Publish the app version from the default branch
         type: boolean
         default: false
+      replace_release:
+        description: Replace the existing version's tag and assets after all builds pass
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -192,29 +196,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          REPLACE_RELEASE: ${{ inputs.replace_release }}
         run: |
           version="$(PYTHONPATH=src python -c 'from app_info import APP_VERSION; print(APP_VERSION)')"
           tag="v$version"
           if [[ "$GITHUB_REF_TYPE" != tag ]]; then
+            branch_head="$(gh api "repos/$GH_REPO/commits/$GITHUB_REF_NAME" --jq .sha)"
+            if [[ "$branch_head" != "$GITHUB_SHA" ]]; then
+              echo 'The default branch advanced during the build. Rebuild the current commit.' >&2
+              exit 1
+            fi
             if gh api --silent "repos/$GH_REPO/git/ref/tags/$tag" 2>/dev/null; then
               tagged_commit="$(gh api "repos/$GH_REPO/commits/refs%2Ftags%2F$tag" --jq .sha)"
               if [[ "$tagged_commit" != "$GITHUB_SHA" ]]; then
-                echo "$tag points to a different commit." >&2
-                exit 1
+                if [[ "$REPLACE_RELEASE" != true ]]; then
+                  echo "$tag points to a different commit. Use replace_release to rebuild this version." >&2
+                  exit 1
+                fi
+                gh api --silent --method PATCH "repos/$GH_REPO/git/refs/tags/$tag" \
+                  -f "sha=$GITHUB_SHA" -F force=true
               fi
             else
-              branch_head="$(gh api "repos/$GH_REPO/commits/$GITHUB_REF_NAME" --jq .sha)"
-              if [[ "$branch_head" != "$GITHUB_SHA" ]]; then
-                echo 'The default branch advanced during the build. Tag the tested commit to publish it.' >&2
-                exit 1
-              fi
               gh api --silent --method POST "repos/$GH_REPO/git/refs" \
                 -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA"
             fi
           fi
           if draft="$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null)"; then
-            if [[ "$draft" != true ]]; then
-              echo "$tag is already published. Bump APP_VERSION for a new release." >&2
+            if [[ "$draft" != true && "$REPLACE_RELEASE" != true ]]; then
+              echo "$tag is already published. Use replace_release to rebuild this version." >&2
               exit 1
             fi
             gh release upload "$tag" release-artifacts/* --clobber

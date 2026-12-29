@@ -14,6 +14,7 @@ from core.aria2.models import FILTER_ACTIVE, FILTER_ALL, FILTER_STOPPED, FILTER_
 from core.config.key_config import KeyConfig
 from core.config.settings import Settings
 from core.util.functions import get_user_data_dir
+from core.util.processes import background_process_kwargs
 from core.util.tasks import run_async
 from gui.dialogs.about_dialog import AboutDialog
 from gui.dialogs.add_download_dialog import MODE_METALINK, MODE_TORRENT, MODE_URI, AddDownloadDialog
@@ -808,9 +809,11 @@ class MainWindow(wx.Frame):
             if sys.platform == "win32":
                 os.startfile(path)  # noqa: S606
             elif sys.platform == "darwin":
-                subprocess.Popen(["open", path])
+                subprocess.Popen(["open", path], stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL, **background_process_kwargs())
             else:
-                subprocess.Popen(["xdg-open", path])
+                subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL, **background_process_kwargs())
         except OSError:
             pass
 
@@ -849,7 +852,8 @@ class MainWindow(wx.Frame):
                 return False
         self._save_window_state()
         msiexec = Path(os.environ["SystemRoot"]) / "System32" / "msiexec.exe"
-        subprocess.Popen([str(msiexec), "/i", str(installer)])
+        subprocess.Popen([str(msiexec), "/i", str(installer)], stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, **background_process_kwargs())
         self._force_exit = True
         self.Close(True)
         return True

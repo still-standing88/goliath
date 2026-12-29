@@ -12,8 +12,8 @@ Public surface:
   to the full documented option set instead of a curated subset).
 - :mod:`core.aria2.process` -- ``Aria2ProcessManager``: launches, supervises,
   crash-detects/restarts, and gracefully shuts down the aria2c subprocess
-  (see its module docstring for why Popen.terminate()/.kill() must not be
-  used -- CTRL_BREAK_EVENT/SIGINT via a dedicated process group instead).
+  without a terminal window (RPC shutdown on Windows; SIGINT via a dedicated
+  process group on macOS/Linux, with forced termination as a last resort).
 - :mod:`core.aria2.binary` -- locates the aria2c executable across dev,
   frozen/Nuitka, and system-PATH scenarios, independent of where the
   aria2-wheel package happens to be installed.
