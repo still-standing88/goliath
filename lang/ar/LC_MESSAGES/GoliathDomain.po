@@ -1,0 +1,772 @@
+# Goliath translation template.
+# A cross-platform GUI download manager for aria2
+# Copyright (c) 2026 Goliath Project
+# License: MIT
+# Website: https://example.com/goliath
+# Publisher: Goliath Project
+# Author: Goliath Project
+# Support: support@example.com
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Goliath 0.1.0\n"
+"Report-Msgid-Bugs-To: support@example.com\n"
+"POT-Creation-Date: 2026-08-11 21:24+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Goliath Project <support@example.com>\n"
+"Language-Team: ar\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "#"
+msgstr "#"
+
+msgid "&About"
+msgstr "&عن"
+
+msgid "&Active"
+msgstr "&نشط"
+
+msgid "&Add New Download (URI/Magnet)..."
+msgstr "&إضافة تنزيل جديد (URI/Magnet)..."
+
+msgid "&All Downloads"
+msgstr "&جميع التنزيلات"
+
+msgid "&Clear / Purge"
+msgstr "&مسح / تطهير"
+
+msgid "&Copy URL"
+msgstr "&نسخ عنوان URL"
+
+msgid "&Details Pane"
+msgstr "&جزء التفاصيل"
+
+msgid "&Downloads"
+msgstr "&التنزيلات"
+
+msgid "&Edit"
+msgstr "ت&حرير"
+
+msgid "&Export Session..."
+msgstr "&تصدير الجلسة..."
+
+msgid "&File"
+msgstr "&ملف"
+
+msgid "&Force Remove"
+msgstr "&فرض الإزالة"
+
+msgid "&Help"
+msgstr "م&ساعدة"
+
+msgid "&Hide to Tray"
+msgstr "&إخفاء في الدرج"
+
+msgid "&Import Session..."
+msgstr "&استيراد الجلسة..."
+
+msgid "&Manage Hotkeys..."
+msgstr "&إدارة اختصارات لوحة المفاتيح..."
+
+msgid "&Minimal UI"
+msgstr "&الحد الأدنى من واجهة المستخدم"
+
+msgid "&Next Panel"
+msgstr "&اللوحة التالية"
+
+msgid "&Open File"
+msgstr "&فتح الملف"
+
+msgid "&Options"
+msgstr "&خيارات"
+
+msgid "&Pause"
+msgstr "&إيقاف مؤقت"
+
+msgid "&Preferences..."
+msgstr "&التفضيلات..."
+
+msgid "&Previous Panel"
+msgstr "&اللوحة السابقة"
+
+msgid "&Refresh"
+msgstr "&تحديث"
+
+msgid "&Resume All"
+msgstr "&استئناف الكل"
+
+msgid "&Settings..."
+msgstr "&إعدادات..."
+
+msgid "&Sidebar"
+msgstr "&الشريط الجانبي"
+
+msgid "&Start / Resume"
+msgstr "&بدء / استئناف"
+
+msgid "&Stopped / Completed / Errored"
+msgstr "&متوقف / مكتمل / خطأ"
+
+msgid "&View"
+msgstr "&عرض"
+
+msgid "&Waiting / Paused"
+msgstr "&انتظار / متوقف مؤقتًا"
+
+msgid "(not connected to aria2)"
+msgstr "(غير متصل بـ aria2)"
+
+#, python-brace-format
+msgid "About {app}"
+msgstr "حول {app}"
+
+msgid "Active"
+msgstr "نشط"
+
+#, python-brace-format
+msgid "Active: {a}  Waiting: {w}  Stopped: {s}"
+msgstr "نشط: {a} انتظار: {w} متوقف: {s}"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Add &Metalink File..."
+msgstr "إضافة &ملف ميتالينك..."
+
+msgid "Add &Torrent File..."
+msgstr "إضافة ملف &تورنت..."
+
+msgid "Add Download"
+msgstr "إضافة تنزيل"
+
+msgid "Add Metalink"
+msgstr "إضافة ميتالينك"
+
+msgid "Add Metalink File"
+msgstr "إضافة ملف ميتالينك"
+
+msgid "Add New Download"
+msgstr "إضافة تنزيل جديد"
+
+msgid "Add Torrent"
+msgstr "إضافة تورنت"
+
+msgid "Add Torrent File"
+msgstr "إضافة ملف تورنت"
+
+msgid "Add a new download (URI/Magnet)"
+msgstr "إضافة تنزيل جديد (URI/Magnet)"
+
+msgid "Advanced"
+msgstr "متقدم"
+
+msgid "Advanced Options"
+msgstr "خيارات متقدمة"
+
+msgid "All Downloads"
+msgstr "جميع التنزيلات"
+
+msgid "All files"
+msgstr "جميع الملفات"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Apply Changes"
+msgstr "تطبيق التغييرات"
+
+msgid "Basic"
+msgstr "أساسي"
+
+msgid "BitTorrent"
+msgstr "بت تورنت"
+
+msgid "Browse..."
+msgstr "تصفح..."
+
+#, python-brace-format
+msgid "By {author}"
+msgstr "بواسطة {author}"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Capture Shortcut"
+msgstr "التقاط الاختصار"
+
+msgid "Capture..."
+msgstr "التقاط..."
+
+msgid "Captured shortcut"
+msgstr "الاختصار الملتقط"
+
+#, python-brace-format
+msgid ""
+"Captured: {shortcut}\n"
+"Release the key to accept."
+msgstr ""
+"تم الالتقاط: {shortcut}\n"
+"حرر المفتاح للقبول."
+
+msgid ""
+"Changes here only take effect after restarting Goliath (they control how the"
+" aria2 daemon is launched/reached)."
+msgstr ""
+"لا تسري التغييرات هنا إلا بعد إعادة تشغيل Goliath (فهي تتحكم في كيفية "
+"إطلاق/الوصول إلى البرنامج الخفي aria2)."
+
+msgid "Choose a file"
+msgstr "اختر ملفًا"
+
+msgid "Choose a folder"
+msgstr "اختر مجلدًا"
+
+msgid "Choose a metalink file."
+msgstr "اختر ملف ميتالينك."
+
+msgid "Choose a save directory"
+msgstr "اختر دليل الحفظ"
+
+msgid "Choose a torrent file."
+msgstr "اختر ملف تورنت."
+
+msgid "Choose default download directory"
+msgstr "اختر دليل التنزيل الافتراضي"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Clear / Purge"
+msgstr "مسح / تطهير"
+
+msgid "Clear finished/errored download from the list"
+msgstr "مسح التنزيل المكتمل/الذي فشل من القائمة"
+
+msgid "Client"
+msgstr "عميل"
+
+msgid "Complete"
+msgstr "مكتمل"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Confirm Exit"
+msgstr "تأكيد الخروج"
+
+msgid "Confirm Remove"
+msgstr "تأكيد الإزالة"
+
+msgid "Confirm Reset"
+msgstr "تأكيد إعادة التعيين"
+
+msgid "Confirm before exiting"
+msgstr "التأكيد قبل الخروج"
+
+msgid "Confirm before removing a download"
+msgstr "قم بالتأكيد قبل إزالة التنزيل"
+
+msgid "Confirm before removing a download and its files"
+msgstr "قم بالتأكيد قبل إزالة التنزيل وملفاته"
+
+msgid "Connected peers"
+msgstr "الأقران المتصلون"
+
+msgid "Connected servers"
+msgstr "خوادم متصلة"
+
+msgid "Connecting to external aria2 daemon..."
+msgstr "جارٍ الاتصال بالبرنامج الخفي aria2 الخارجي..."
+
+msgid "Connections"
+msgstr "اتصالات"
+
+msgid "Copy URL"
+msgstr "نسخ عنوان URL"
+
+msgid "Could not change file selection for this download."
+msgstr "تعذر تغيير اختيار الملف لهذا التنزيل."
+
+msgid "Could not load options for this download."
+msgstr "تعذر تحميل الخيارات لهذا التنزيل."
+
+msgid "Could not load this download's details."
+msgstr "تعذر تحميل تفاصيل هذا التنزيل."
+
+#, python-brace-format
+msgid ""
+"Could not start the aria2 daemon:\n"
+"{error}\n"
+"\n"
+"You can set the aria2c path manually in Settings -> Process."
+msgstr ""
+"تعذر تشغيل البرنامج الخفي aria2:\n"
+"{error}\n"
+"\n"
+"يمكنك تعيين مسار aria2c يدويًا في الإعدادات -> العملية."
+
+msgid "Current URI"
+msgstr "عنوان URI الحالي"
+
+msgid "DL"
+msgstr "DL"
+
+#, python-brace-format
+msgid "DL: {speed}"
+msgstr "DL: {speed}"
+
+msgid "Dark"
+msgstr "مظلم"
+
+msgid "Default download directory:"
+msgstr "دليل التنزيل الافتراضي:"
+
+msgid "Disconnected from aria2"
+msgstr "تم قطع الاتصال عن aria2"
+
+msgid "Down"
+msgstr "أسفل"
+
+msgid "Download Complete"
+msgstr "اكتمل التنزيل"
+
+msgid "Download Error"
+msgstr "خطأ في التنزيل"
+
+msgid "Download Properties"
+msgstr "خصائص التنزيل"
+
+msgid "Download URIs"
+msgstr "عناوين URI للتنزيل"
+
+msgid "Download details"
+msgstr "تفاصيل التنزيل"
+
+msgid "Downloads"
+msgstr "التنزيلات"
+
+msgid "E&xit"
+msgstr "&خروج"
+
+msgid "ETA"
+msgstr "ETA"
+
+msgid "Edit Shortcut"
+msgstr "تحرير الاختصار"
+
+msgid "Enter at least one URI."
+msgstr "أدخل عنوان URI واحدًا على الأقل."
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Error Applying aria2 Options"
+msgstr "خطأ في تطبيق خيارات aria2"
+
+msgid "Exit"
+msgstr "خروج"
+
+msgid "Exit Goliath?"
+msgstr "خروج Goliath؟"
+
+msgid "Export Session"
+msgstr "تصدير الجلسة"
+
+msgid "File #"
+msgstr "ملف #"
+
+msgid "Files"
+msgstr "ملفات"
+
+msgid "Files in this download"
+msgstr "الملفات في هذا التنزيل"
+
+msgid "Filter &by"
+msgstr "تصفية &بواسطة"
+
+msgid "Filters"
+msgstr "المرشحات"
+
+msgid "Force Remove"
+msgstr "فرض الإزالة"
+
+msgid "GID"
+msgstr "GID"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Generate"
+msgstr "إنشاء"
+
+msgid "HTTP / FTP"
+msgstr "HTTP / FTP"
+
+msgid "IP"
+msgstr "IP"
+
+msgid "Import Session"
+msgstr "استيراد الجلسة"
+
+msgid "InfoHash"
+msgstr "InfoHash"
+
+msgid "Keyboard Shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+msgid "Keyboard shortcut categories and actions"
+msgstr "فئات وإجراءات اختصارات لوحة المفاتيح"
+
+msgid "Language:"
+msgstr "لغة:"
+
+msgid "Let Goliath launch and manage the aria2 daemon"
+msgstr "اسمح لـ Goliath بإطلاق البرنامج الخفي aria2 وإدارته"
+
+#, python-brace-format
+msgid "License: {license}"
+msgstr "الترخيص: {license}"
+
+msgid "Light"
+msgstr "فاتح"
+
+msgid "Locate aria2c executable"
+msgstr "حدد موقع aria2c القابل للتنفيذ"
+
+msgid "Metalink"
+msgstr "ميتالينك"
+
+msgid "Metalink file:"
+msgstr "ملف ميتالينك:"
+
+msgid "Metalink files (*.metalink;*.meta4)|*.metalink;*.meta4"
+msgstr "ملفات ميتالينك (*.metalink;*.meta4)|*.metalink;*.meta4"
+
+msgid "Minimize to the system tray instead of closing"
+msgstr "تصغير إلى علبة النظام بدلاً من الإغلاق"
+
+msgid "Move &Down"
+msgstr "&تحرك للأسفل"
+
+msgid "Move &Up"
+msgstr "تحرك &لأعلى"
+
+msgid "Move Down"
+msgstr "تحرك للأسفل"
+
+msgid "Move Up"
+msgstr "تحرك لأعلى"
+
+msgid "Move down in queue"
+msgstr "الانتقال إلى الأسفل في قائمة الانتظار"
+
+msgid "Move to &Bottom"
+msgstr "انتقل إلى &أسفل"
+
+msgid "Move to &Top"
+msgstr "انتقل إلى أ&على"
+
+msgid "Move to Bottom"
+msgstr "الانتقال إلى الأسفل"
+
+msgid "Move to Top"
+msgstr "الانتقال إلى الأعلى"
+
+msgid "Move up in queue"
+msgstr "التحرك لأعلى في قائمة الانتظار"
+
+msgid "Name"
+msgstr "اسم"
+
+msgid "No"
+msgstr "لا"
+
+msgid "OK"
+msgstr "موافق"
+
+msgid "Open &Folder"
+msgstr "فتح &مجلد"
+
+msgid "Open Containing Folder"
+msgstr "فتح المجلد الحاوي للملف"
+
+msgid "Open File"
+msgstr "فتح الملف"
+
+msgid "Open settings"
+msgstr "فتح الإعدادات"
+
+msgid "Options"
+msgstr "خيارات"
+
+msgid "Options updated."
+msgstr "تم تحديث الخيارات."
+
+msgid "P&roperties"
+msgstr "&خصائص"
+
+msgid "Path"
+msgstr "المسار"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Pause &All"
+msgstr "إيقاف ال&كل مؤقتًا"
+
+msgid "Pause All"
+msgstr "إيقاف الكل مؤقتًا"
+
+msgid "Pause selected download"
+msgstr "إيقاف التنزيل المحدد مؤقتًا"
+
+msgid "Paused"
+msgstr "متوقف مؤقتًا"
+
+msgid "Peers"
+msgstr "الأقران"
+
+msgid "Peers/Seeds"
+msgstr "الأقران / البذور"
+
+msgid "Port"
+msgstr "منفذ"
+
+msgid "Press the desired key combination, then release it..."
+msgstr "اضغط على مجموعة المفاتيح المطلوبة، ثم حرّرها..."
+
+msgid "Process"
+msgstr "عملية"
+
+msgid "Progress"
+msgstr "تقدم"
+
+msgid "Properties..."
+msgstr "خصائص..."
+
+msgid "Purge Completed / &Errors"
+msgstr "تطهير المكتمل / &الأخطاء"
+
+msgid "RPC host:"
+msgstr "مضيف RPC:"
+
+msgid "RPC port:"
+msgstr "منفذ RPC:"
+
+msgid "RPC secret:"
+msgstr "سر RPC:"
+
+msgid "Remove"
+msgstr "إزالة"
+
+#, python-brace-format
+msgid "Remove {n} selected download(s)?"
+msgstr "هل تريد إزالة {n} التنزيلات المحددة؟"
+
+msgid "Removed"
+msgstr "تمت الإزالة"
+
+msgid "Reset"
+msgstr "إعادة ضبط"
+
+msgid "Reset all settings to defaults?"
+msgstr "إعادة ضبط كافة الإعدادات إلى الإعدادات الافتراضية؟"
+
+msgid "Reset all shortcuts to defaults?"
+msgstr "إعادة ضبط جميع الاختصارات إلى الإعدادات الافتراضية؟"
+
+msgid "Restart Required"
+msgstr "إعادة التشغيل مطلوبة"
+
+#, python-brace-format
+msgid "Restarting aria2 ({detail})..."
+msgstr "جارٍ إعادة تشغيل aria2 ({detail})..."
+
+msgid "Resume All"
+msgstr "استئناف الكل"
+
+msgid "S&top / Remove"
+msgstr "&إيقاف / إزالة"
+
+msgid "Save Directory"
+msgstr "دليل الحفظ"
+
+msgid "Save to:"
+msgstr "حفظ إلى:"
+
+msgid "Seeder"
+msgstr "زارع"
+
+msgid "Select &All"
+msgstr "حدد &الكل"
+
+msgid "Select a download to view its options."
+msgstr "حدد التنزيل لعرض خياراته."
+
+msgid "Servers"
+msgstr "الخوادم"
+
+msgid ""
+"Session imported. aria2 only reads its session file at startup -- restart "
+"the daemon now to load it?"
+msgstr ""
+"تم استيراد الجلسة. لا يقرأ aria2 ملف الجلسة إلا عند بدء التشغيل - أعد تشغيل "
+"البرنامج الخفي الآن لتحميله؟"
+
+msgid "Set"
+msgstr "تعيين"
+
+msgid "Settings"
+msgstr "إعدادات"
+
+msgid "Shortcut"
+msgstr "الاختصار"
+
+msgid "Shortcut:"
+msgstr "الاختصار:"
+
+msgid "Shortcuts"
+msgstr "الاختصارات"
+
+msgid "Show Goliath"
+msgstr "عرض Goliath"
+
+msgid "Show a desktop notification when a download completes or fails"
+msgstr "إظهار إشعار سطح المكتب عند اكتمال التنزيل أو فشله"
+
+msgid "Show the status bar"
+msgstr "إظهار شريط الحالة"
+
+msgid "Show the toolbar"
+msgstr "إظهار شريط الأدوات"
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid ""
+"Some changed settings (language, aria2 process/RPC settings) only take effect after restarting Goliath.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"بعض الإعدادات التي تم تغييرها (اللغة، عملية aria2/إعدادات RPC) تصبح سارية المفعول فقط بعد إعادة تشغيل Goliath.\n"
+"\n"
+"هل تريد إعادة التشغيل الآن؟"
+
+msgid "Speed"
+msgstr "سرعة"
+
+msgid "Start"
+msgstr "بدء"
+
+msgid "Start / Resume"
+msgstr "البدء / الاستئناف"
+
+msgid "Start / resume selected download"
+msgstr "بدء / استئناف التنزيل المحدد"
+
+msgid "Start minimized to the system tray"
+msgstr "البدء مصغرًا إلى علبة النظام"
+
+msgid "Start the aria2 daemon automatically when Goliath launches"
+msgstr "بدء تشغيل البرنامج الخفي aria2 تلقائيًا عند إطلاق Goliath"
+
+msgid "Starting aria2..."
+msgstr "جارٍ تشغيل aria2..."
+
+msgid "Status"
+msgstr "حالة"
+
+msgid "Status &Bar"
+msgstr "شريط ال&حالة"
+
+msgid "Stop / Remove"
+msgstr "إيقاف / إزالة"
+
+msgid "Stop and remove selected download"
+msgstr "إيقاف وإزالة التنزيل المحدد"
+
+msgid "Stopped / Completed / Errored"
+msgstr "متوقف / مكتمل / خطأ"
+
+msgid "System"
+msgstr "نظام"
+
+msgid "T&oolbar"
+msgstr "&شريط الأدوات"
+
+msgid "Theme:"
+msgstr "سمة:"
+
+msgid "Torrent file:"
+msgstr "ملف تورنت:"
+
+msgid "Torrent files (*.torrent)|*.torrent"
+msgstr "ملفات تورنت (*.torrent)|*.torrent"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "UL"
+msgstr "UL"
+
+#, python-brace-format
+msgid "UL: {speed}"
+msgstr "UL: {speed}"
+
+msgid "URI"
+msgstr "URI"
+
+msgid "URIs (one per line; multiple lines = mirrors of the same file):"
+msgstr "معرفات URI (واحد لكل سطر؛ أسطر متعددة = مرايا لنفس الملف):"
+
+msgid "Up"
+msgstr "أعلى"
+
+#, python-brace-format
+msgid "Version {version}"
+msgstr "الإصدار {version}"
+
+msgid "Waiting"
+msgstr "منتظر"
+
+msgid "Waiting / Paused"
+msgstr "انتظار / متوقف مؤقتًا"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "aria2 &Manual"
+msgstr "&دليل aria2"
+
+msgid "aria2 Startup Error"
+msgstr "خطأ في بدء تشغيل aria2"
+
+#, python-brace-format
+msgid "aria2 crashed: {detail}"
+msgstr "تعطلت aria2: {detail}"
+
+#, python-brace-format
+msgid "aria2 failed: {detail}"
+msgstr "فشل aria2: {detail}"
+
+msgid "aria2 is running."
+msgstr "aria2 قيد التشغيل."
+
+msgid "aria2 stopped."
+msgstr "توقفت aria2."
+
+#, python-brace-format
+msgid "aria2 {version}"
+msgstr "aria2 {version}"
+
+msgid "aria2c binary path (leave blank to auto-detect):"
+msgstr "المسار الثنائي aria2c (اتركه فارغًا للاكتشاف التلقائي):"
+
+msgid "🔴 Disconnected"
+msgstr "🔴 منقطع"
+
+msgid "🟢 Connected"
+msgstr "🟢 متصل"

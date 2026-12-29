@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="$(var.ProductName)" Language="1033" Version="$(var.ProductVersion)"
+           Manufacturer="$(var.Publisher)" UpgradeCode="e9f2e35f-472a-5102-ab81-f818cb261026">
+
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perUser"
+             Description="$(var.Description)" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Goliath is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- WixUI_InstallDir includes the License Agreement dialog automatically -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseFile)" />
+
+    <!-- Optional: uncomment to add branding bitmaps
+    <WixVariable Id="WixUIBannerBmp" Value="installer\windows\banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="installer\windows\dialog.bmp" /> -->
+
+    <Property Id="INSTALLFOLDER">
+      <RegistrySearch Id="ApplicationFolderRegistry" Root="HKCU"
+                      Key="Software\Goliath Team\Goliath" Name="InstallDir" Type="raw" />
+    </Property>
+
+    <Feature Id="ProductFeature" Title="Goliath" Level="1"
+             Description="Main application files">
+      <ComponentGroupRef Id="HarvestedFiles" />
+      <ComponentRef Id="ApplicationShortcut" />
+      <ComponentRef Id="ProgramMenuFolder" />
+    </Feature>
+
+    <Feature Id="DesktopShortcutFeature" Title="Desktop Shortcut" Level="1"
+             Description="Create a shortcut on the desktop">
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <Icon Id="Goliath.exe" SourceFile="$(var.SourceDir)\Goliath.exe" />
+    <Property Id="ARPPRODUCTICON" Value="Goliath.exe" />
+
+    <Property Id="ARPHELPLINK"     Value="$(var.Website)/issues" />
+    <Property Id="ARPURLINFOABOUT" Value="$(var.Website)" />
+    <Property Id="ARPCONTACT"      Value="$(var.Support)" />
+    <Property Id="ARPNOREPAIR"    Value="1" />
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="AppDataFolder">
+        <Directory Id="JoybytesFolder" Name="Joybytes">
+          <Directory Id="INSTALLFOLDER" Name="Goliath" />
+        </Directory>
+      </Directory>
+
+      <!-- Uncomment for system-wide install (requires elevation):
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="Goliath" />
+      </Directory> -->
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="Goliath" />
+      </Directory>
+
+      <Directory Id="DesktopFolder" Name="Desktop" />
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="72b0d704-6649-5449-89b0-ec1fe9f09b0d">
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="Goliath"
+                  Description="Goliath - Download Manager"
+                  Target="[INSTALLFOLDER]Goliath.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="Goliath.exe" />
+        <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\Goliath Team\Goliath"
+                       Name="installed"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="09aad6ed-213e-5904-b26b-19fb818066a7">
+        <Shortcut Id="DesktopApplicationShortcut"
+                  Name="Goliath"
+                  Description="Goliath - Download Manager"
+                  Target="[INSTALLFOLDER]Goliath.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="Goliath.exe" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\Goliath Team\Goliath"
+                       Name="DesktopShortcut"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="ProgramMenuFolder">
+      <Component Id="ProgramMenuFolder" Guid="e272b1e9-049c-5cec-b74e-4558a608212f">
+        <RemoveFolder Id="ProgramMenuFolder" On="uninstall" />
+        <RemoveFolder Id="JoybytesFolder" Directory="JoybytesFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\Goliath Team\Goliath"
+                       Name="InstallDir"
+                       Type="string"
+                       Value="[INSTALLFOLDER]"
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+</Wix>
