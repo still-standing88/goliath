@@ -56,10 +56,10 @@ def set_accessible_name(window, name, tooltip=None):
         # implementation; replacing it makes every item report the
         # container's name. SetName above is enough for these.
         return window
-    accessible = _NamedAccessible(window, name)
-    # Keep a Python reference: wx does not own the accessible object.
-    window._goliath_accessible = accessible
     try:
+        accessible = _NamedAccessible(window, name)
+        # Keep a Python reference: wx does not own the accessible object.
+        window._goliath_accessible = accessible
         window.SetAccessible(accessible)
     except (AttributeError, NotImplementedError):
         pass
