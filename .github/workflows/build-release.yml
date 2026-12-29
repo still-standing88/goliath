@@ -90,7 +90,12 @@ jobs:
 
       - name: Install macOS daemon and bundling tools
         if: matrix.target.platform == 'macos'
-        run: brew install aria2 dylibbundler
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          command -v aria2c >/dev/null || brew install aria2
+          command -v dylibbundler >/dev/null || brew install dylibbundler
 
       - name: Run tests
         env:
